@@ -1,0 +1,4 @@
+counts {0: 1360, 16: 2672, 32: 320, 48: 16}
+orbit size 16 maximizers == orbit True
+largest |det| after one flip 32
+one-flip cases by |det| {16: 64, 32: 256} total 320

@@ -1,0 +1,12 @@
+n 4 starts 40 seed 7 maxstep 0.01
+best np.float64(0.47683362468102014)
+tau 0.4768336246810201 best - tau 5.551115123125783e-17
+starts within 1e-6 of tau 38 above tau + 1e-9 0
+starts that hit the iteration limit 2 of 40 (iters 20000 )
+top 8 values [0.476833625, 0.476833625, 0.476833625, 0.476833625, 0.476833625, 0.476833625, 0.476833625, 0.476833625]
+best vertices (rounded 6)
+[[-1.  1.  1.  1.]
+ [ 1.  1. -1.  1.]
+ [ 1.  1.  1. -1.]
+ [-1. -1. -1. -1.]
+ [ 1. -1.  1.  1.]]

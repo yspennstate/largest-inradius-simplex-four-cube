@@ -1,0 +1,550 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\raggedbottom
+
+\title[The largest inradius of a simplex in the four-cube]{The largest inradius of a simplex in the
+four-dimensional cube}
+\author{Yitzchak Shmalo}
+\date{29 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{52A40, 52B12, 15B34}
+\keywords{simplex, inradius, cube, Hadamard matrix, maximal determinant, randomized rounding}
+
+\begin{abstract}
+We determine the largest radius of a Euclidean ball contained in a four-dimensional simplex that lies in the cube
+$[-1,1]^4$. The answer is $3/(1+2\sqrt7)\approx0.47683$, and it is attained by exactly sixteen simplices: the simplex
+with one vertex at a corner of the cube and the other four vertices at the four neighbours of the opposite corner, and
+its images under the sign changes of the coordinates. In every dimension $n$ a simplex in $[-1,1]^n$ has inradius at
+most $1/\sqrt n$, by the Euler inequality, with equality exactly when a Hadamard matrix of order $n+1$ exists; dimension four is the first
+dimension above two in which no such matrix exists. The proof combines a volume bound, a list of the
+volumes of all corner simplices, random rounding of a nearly optimal simplex to the corners, and a first-order
+expansion of the inradius at the optimal simplex.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Write $Q_n=[-1,1]^n$ for the cube of side two in $\R^n$. A \emph{simplex} in $\R^n$ is the convex hull
+$X=\operatorname{conv}\{x_0,\dots,x_n\}$ of $n+1$ affinely independent points, its \emph{vertices}. The
+\emph{inradius} $r(X)$ is the largest radius of a Euclidean ball contained in $X$, and the centre of that ball is the
+\emph{incentre}. We write $|y|$ for the Euclidean norm of $y\in\R^n$. We ask how large the inradius of a simplex contained in the cube can be:
+\[
+\tau_n=\max\{\,r(X): X\subset Q_n \text{ an $n$-dimensional simplex}\,\}.
+\]
+The maximum exists because the set of simplices with vertices in $Q_n$ is compact once degenerate ones (inradius $0$)
+are allowed, and the inradius is continuous. Since $X\subset Q_n$ exactly when its vertices lie in $Q_n$, the problem
+is a maximization over $(n+1)$-tuples of points of $Q_n$.
+
+In the plane the answer is known. Abi-Khuzam and Barbara \cite{AbiKhuzamBarbara} proved that a triangle in a unit
+square has inradius at most $(\sqrt5-1)/4$, a value conjectured by Funar (see \cite{AbiKhuzamBarbara} for the history of the problem); in our normalization $\tau_2=(\sqrt5-1)/2$,
+attained by the triangle with one side of the square as base and the midpoint of the opposite side as apex. A
+triangle with all three vertices at corners of the square is half the square and has inradius $2-\sqrt2<\tau_2$. So
+in the plane the optimal simplex does not have its vertices at corners of the cube.
+
+We begin with a general upper bound, which follows from known facts. A \emph{Hadamard matrix} of order $m$ is an $m\times m$ matrix $W$
+with entries $\pm1$ and $WW^{\top}=mI$; these matrices go back to Hadamard \cite{Hadamard}. No Hadamard matrix of odd
+order $m>1$ exists, since the inner product of two rows is a sum of $m$ terms $\pm1$ and is therefore odd, not zero.
+
+\begin{proposition}\label{prop:hadamard}
+Every simplex $X\subset Q_n$ satisfies $r(X)\le1/\sqrt n$. Equality holds if and only if every vertex of $X$ is a
+corner of $Q_n$ and the $(n+1)\times(n+1)$ matrix whose $i$-th row is $(x_i^{\top},1)$ is a Hadamard matrix. In
+particular $\tau_n=1/\sqrt n$ if and only if a Hadamard matrix of order $n+1$ exists.
+\end{proposition}
+
+The inequality is a consequence of the Euler inequality $R\ge nr$ between the circumradius $R$ and the inradius $r$
+of an $n$-simplex, with equality only for the regular simplex; Theorem~2 of \cite{NevskiiBall}, combined with the
+identity (13) there, gives $r(S)\le1/n$ for a simplex $S$ in the unit ball, with equality exactly for the inscribed
+regular simplex. Applied to the
+ball of radius $\sqrt n$ that contains $Q_n$, it gives the bound, and equality forces a regular simplex with its
+vertices at corners of the cube. We give a self-contained
+proof in Section~\ref{sec:prelim}. So the cube can hold a simplex with inradius $1/\sqrt n$ only in the
+dimensions where a Hadamard matrix of order $n+1$ exists. For $n=3$ the bound is attained by the regular tetrahedron on four alternate corners of the cube, so
+$\tau_3=1/\sqrt3$. For $n=2$ and $n=4$ the order $n+1$ is odd, so no Hadamard matrix exists and the bound is
+strict. In this paper we prove that $\tau_4=3/(1+2\sqrt7)$ and find all the simplices that attain it. Put $\one=(1,1,1,1)^{\top}$, let $e_1,\dots,e_4$ be the standard basis of $\R^4$, and let
+\begin{equation}\label{eq:P}
+p_0=-\one,\qquad p_i=\one-2e_i\quad(1\le i\le4),\qquad P=\operatorname{conv}\{p_0,p_1,p_2,p_3,p_4\}.
+\end{equation}
+So $p_0$ is a corner of $Q_4$ and $p_1,\dots,p_4$ are the four corners adjacent to the opposite corner $\one$. A
+\emph{sign change} is a map $(y_1,\dots,y_4)\mapsto(\sigma_1y_1,\dots,\sigma_4y_4)$ with every $\sigma_j\in\{\pm1\}$;
+there are sixteen of them, and they map the cube to itself.
+
+\begin{theorem}\label{thm:main}
+Every simplex $X\subset Q_4$ satisfies
+\[
+r(X)\le\tau_4=\frac{3}{1+2\sqrt7}=0.4768336246\dots,
+\]
+with equality if and only if $X$ is the image of $P$ under one of the sixteen sign changes. The incentre of $P$ is
+$\frac{\sqrt7-1}{1+2\sqrt7}\,\one$. Moreover, every simplex $X\subset Q_4$ with $r(X)\ge\tau_4/1.001$ has vertices
+$x_0,\dots,x_4$, in a suitable order, and a sign change $\sigma$ such that
+\begin{equation}\label{eq:stability}
+\sum_{i=0}^{4}\|x_i-\sigma(p_i)\|_1\ \le\ 100\Bigl(\frac1{r(X)}-\frac1{\tau_4}\Bigr).
+\end{equation}
+\end{theorem}
+
+Here $\|y\|_1=\sum_j|y_j|$. In words, no ball of radius larger than $\tau_4$ fits inside a simplex that fits inside the
+cube. The best simplex uses five corners of the cube: one corner, and the four neighbours of the corner opposite it. A
+simplex whose inradius is close to $\tau_4$ has its vertices close to the corners of one of these sixteen simplices, and
+\eqref{eq:stability} bounds the distance linearly by the gap in $1/r$.
+
+The sixteen optimal simplices are distinct. Indeed, a vertex of $P$ has either no coordinate equal to $+1$ (the vertex
+$p_0$) or exactly three. Suppose a sign change $\sigma$ maps $P$ onto itself. If $\sigma(p_0)=p_i$ with $i\ge1$, then
+$\sigma$ changes the signs of all coordinates except the $i$-th, and it sends $p_k$, for $k\ge1$ and $k\ne i$, to a
+corner with exactly two coordinates equal to $+1$, which is not a vertex of $P$. So $\sigma(p_0)=p_0$, and $\sigma$ is
+the identity.
+
+The bound $1/\sqrt4=1/2$ that Proposition~\ref{prop:hadamard} gives for $n=4$ exceeds $\tau_4$ by about $5\%$. On the other hand, the
+optimal simplices do have their vertices at corners of the cube, unlike in the plane, and they are the simplices of
+largest volume among those spanned by corners (Lemma~\ref{lem:corners}). Simplices of largest volume in cubes are the
+subject of a large literature going back to the Hadamard maximal determinant problem; see Hudelson, Klee and Larman
+\cite{HKL}. That the simplex of largest inradius is one of them is not automatic, as the plane shows, and the proof of
+Theorem~\ref{thm:main} has to control simplices whose vertices are not corners. Volume alone does not suffice. The
+signed volume is affine in each vertex, so every simplex in $Q_4$ has $4!\operatorname{vol}_4\le48$, and the volume
+bound of Lemma~\ref{lem:volume} then gives only
+\[
+r(X)\le\Bigl(\frac{48}{16\cdot5^{5/2}}\Bigr)^{1/4}\approx0.4813,
+\]
+about $0.9\%$ above $\tau_4$.
+
+We prove Theorem~\ref{thm:main} as follows. By the volume bound of Lemma~\ref{lem:volume}, a simplex with inradius at least
+$\tau_4/1.001$ has
+\[
+\Delta(X)=4!\,\operatorname{vol}_4(X)>46,
+\]
+while every corner simplex other than the sixteen images of $P$ has $\Delta\le32$ (Lemma~\ref{lem:corners}). Rounding
+each coordinate of the vertices of $X$ to $\pm1$ at random, with mean equal to the coordinate, does not change the mean
+of the signed volume, so this gap forces the rounding to land on an image of $P$ with probability above $7/8$. From this
+we get that the vertices of $X$ are within $\ell^1$ distance $1/3$ of the corners of an image of $P$
+(Lemma~\ref{lem:rounding}). At that distance a first-order expansion of the inradius at $P$ (Lemma~\ref{lem:local})
+gives $1/r(X)\ge1/\tau_4+T/100$, where $T$ is the distance.
+
+Our question also has a form in the language of Nevskii's work on interpolation \cite{NevskiiBall,NevskiiSurvey}.
+There $\alpha(C;S)$ denotes the least $t>0$ such that a convex body $C$ is contained in a translate of $tS$, and
+$\alpha(C;S)=\sum_j\max_{x\in C}(-\lambda_j(x))+1$, where $\lambda_j$ are the barycentric coordinates of $S$
+\cite{NevskiiHomothety}. For the unit ball $B_n$ the maximum of $-\lambda_j$ is $|a_j|-c_j$ in the notation of
+Section~\ref{sec:prelim}, and $\sum_jc_j=1$, so $\alpha(B_n;S)=\sum_j|a_j|$, and by Lemma~\ref{lem:inradius} $r(S)=1/\alpha(B_n;S)$, as also shown in \cite[(13)]{NevskiiBall}. Thus $\tau_n=1/\min\{\alpha(B_n;S):S\subset Q_n\}$, a mixed quantity in which the simplex lies in
+the cube and is compared with the ball. Nevskii's results on this quantity concern simplices in the ball, where the
+regular simplex is optimal in every dimension; they do not apply when the vertices are confined to the cube and no
+regular corner simplex exists. To our knowledge the value of
+$\tau_4$ is new.
+
+\subsection*{Outline} Section~\ref{sec:prelim} collects the facts about barycentric coordinates that we use, proves
+Proposition~\ref{prop:hadamard} and the volume bound. Section~\ref{sec:corners} counts the determinants of
+corner simplices of $Q_4$ and shows that a simplex in $Q_4$ of large volume is close to $P$ up to a sign change.
+Section~\ref{sec:local} estimates the inradius near $P$, and Section~\ref{sec:proof} completes the proof.
+Section~\ref{sec:remarks} contains remarks and a numerical check. A table of symbols is at the end.
+
+\section{Barycentric coordinates, inradius and volume}\label{sec:prelim}
+
+Let $X=\operatorname{conv}\{x_0,\dots,x_n\}$ be a simplex in $\R^n$. Its \emph{barycentric coordinates} are the affine
+functions $\lambda_0,\dots,\lambda_n$ on $\R^n$ determined by $\lambda_i(x_j)=1$ if $i=j$ and $0$ otherwise. Write
+\[
+\lambda_i(y)=\langle a_i,y\rangle+c_i,\qquad a_i\in\R^n,\ c_i\in\R .
+\]
+We call $a_i$ the $i$-th \emph{barycentric gradient}. Every $y\in\R^n$ satisfies $\sum_i\lambda_i(y)=1$ and
+$\sum_i\lambda_i(y)x_i=y$, because both sides are affine in $y$ and agree at the vertices. Taking linear parts gives
+\begin{equation}\label{eq:identities}
+\sum_{i=0}^n a_i=0,\qquad \sum_{i=0}^n x_i a_i^{\top}=I .
+\end{equation}
+The simplex is $X=\{y:\lambda_i(y)\ge0\text{ for all }i\}$, and its $i$-th facet, the face opposite $x_i$, lies in the
+hyperplane $\lambda_i=0$. Since $a_i$ is the gradient of $\lambda_i$, the Euclidean distance from a point $y\in X$ to
+that hyperplane is $\lambda_i(y)/|a_i|$, where $|\cdot|$ is the Euclidean norm.
+
+\begin{lemma}[Inradius; see {\cite[Corollary~2]{NevskiiBall}}]\label{lem:inradius}
+The inradius of $X$ is $r(X)=1/\sum_{i=0}^n|a_i|$. The incentre is $\sum_i w_ix_i$ with weights $w_i=r(X)\,|a_i|$, which are positive and
+sum to $1$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho>0$. The ball of radius $\rho$ centred at $y$ lies in $X$ if and only if $y$ is at distance at least $\rho$ from every facet
+hyperplane, on the side of $X$, that is, $\lambda_i(y)\ge\rho|a_i|$ for every $i$. Summing over $i$ gives
+$1\ge\rho\sum_i|a_i|$. Conversely the point $y$ with barycentric coordinates $\lambda_i(y)=|a_i|/\sum_k|a_k|$ satisfies
+all the inequalities with $\rho=1/\sum_k|a_k|$, and it is the only point that does, since at that radius every
+inequality must be an equality.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hadamard}]
+Let $X\subset Q_n$ have vertices $x_i$ and inradius $r$. Every point of $Q_n$ has Euclidean norm at most $\sqrt n$.
+Taking the trace of the second identity in \eqref{eq:identities} and applying the Cauchy--Schwarz inequality,
+\[
+n=\sum_{i=0}^n\langle a_i,x_i\rangle\le\sum_{i=0}^n|a_i|\,|x_i|\le\sqrt n\sum_{i=0}^n|a_i|=\frac{\sqrt n}{r},
+\]
+by Lemma~\ref{lem:inradius}. Hence $r\le1/\sqrt n$.
+
+Suppose $r=1/\sqrt n$. Then $|x_i|=\sqrt n$, so every vertex is a corner of $Q_n$, and $a_i$ is a positive multiple of
+$x_i$: $a_i=|a_i|\,x_i/\sqrt n$. Evaluating $\lambda_i(x_j)=\langle a_i,x_j\rangle+c_i$ at $j=i$ gives
+$c_i=1-\sqrt n\,|a_i|$, and then at $j\neq i$ it gives
+\[
+\langle x_i,x_j\rangle=n-\frac{\sqrt n}{|a_i|}\qquad(j\ne i).
+\]
+The left side is symmetric in $i$ and $j$, so all $|a_i|$ are equal. Since $\sum_i|a_i|=1/r=\sqrt n$, each equals
+$\sqrt n/(n+1)$, and $\langle x_i,x_j\rangle=-1$ for $i\ne j$. The rows $(x_i^{\top},1)$ therefore have entries $\pm1$
+and are pairwise orthogonal: they form a Hadamard matrix of order $n+1$.
+
+Conversely, let $W$ be a Hadamard matrix of order $n+1$. Multiplying a row by $-1$ does not change the property, so
+we may assume, after negating the rows whose last entry is $-1$, that the last column consists of ones. Let
+$x_i\in\{\pm1\}^n$ be row $i$ with its last entry removed. Since the rows are orthogonal, $|x_i|^2=n$ and
+$\langle x_i,x_j\rangle=-1$ for $i\neq j$. Since $W^{\top}W=(n+1)I$ as well, the other columns are orthogonal to the
+all-ones last column, which says $\sum_ix_i=0$. Put $\lambda_i(y)=(\langle x_i,y\rangle+1)/(n+1)$. Then
+$\lambda_i(x_i)=(n+1)/(n+1)=1$ and $\lambda_i(x_j)=(-1+1)/(n+1)=0$ for $j\ne i$, so these are the barycentric
+coordinates of the simplex with vertices $x_i$, and $a_i=x_i/(n+1)$, $\sum_i|a_i|=\sqrt n$ and $r=1/\sqrt n$.
+\end{proof}
+
+The \emph{augmented matrix} of an ordered simplex $(x_0,\dots,x_n)$ is the $(n+1)\times(n+1)$ matrix $V$ whose $i$-th
+row is $(x_i^{\top},1)$. Its determinant $d(X)=\det V$ is the \emph{signed determinant} of the ordered simplex, and
+$\Delta(X)=|d(X)|=n!\operatorname{vol}_n(X)$. As a function of the $n(n+1)$ coordinates of the vertices, $d$ is
+\emph{multiaffine}: it is affine in each coordinate when the others are fixed.
+
+\begin{lemma}[Volume and inradius]\label{lem:volume}
+Every $n$-simplex satisfies $\Delta(X)\ge n^{n/2}(n+1)^{(n+1)/2}\,r(X)^n$.
+\end{lemma}
+
+The bound is attained by the regular simplex, so among simplices of given inradius the regular one has the least
+volume. We include a short proof.
+
+\begin{proof}
+Translate so that the incentre is the origin, and write $r=r(X)$, $u_i=a_i/|a_i|$ and $w_i=r|a_i|$ as in
+Lemma~\ref{lem:inradius}. Then $c_i=\lambda_i(0)=w_i$, so the matrix $M$ with rows $(a_i^{\top},w_i)$ satisfies
+$MV^{\top}=I$, because the $(i,j)$ entry of $MV^{\top}$ is $\lambda_i(x_j)$. Hence $|\det M|=1/\Delta(X)$. Row $i$ of
+$M$ equals $(w_i/r)(u_i^{\top},r)$. Factoring $w_i/r$ out of each row and $r$ out of the last column,
+\[
+\frac1{\Delta(X)}=\frac{\prod_iw_i}{r^{n}}\,\bigl|\det\bigl[(u_i^{\top},1)\bigr]_{i=0}^n\bigr|
+=\frac{\prod_i\sqrt{w_i}}{r^{n}}\,|\det U|,
+\]
+where $U$ is the matrix with rows $\sqrt{w_i}\,(u_i^{\top},1)$. The last column of $U$ has squared norm
+$\sum_iw_i=1$, and it is orthogonal to the other columns since $\sum_iw_iu_i=r\sum_ia_i=0$. So $(\det U)^2=\det G$,
+where $G=\sum_iw_iu_iu_i^{\top}$ is the Gram matrix of the first $n$ columns. The matrix $G$ is positive semidefinite
+with trace $\sum_iw_i=1$; by the arithmetic--geometric mean inequality on its eigenvalues, $\det G\le n^{-n}$. By the
+same inequality $\prod_iw_i\le(n+1)^{-(n+1)}$. Hence $1/\Delta(X)\le r^{-n}(n+1)^{-(n+1)/2}n^{-n/2}$. For the regular simplex every $w_i$ equals $1/(n+1)$ and, by
+symmetry, $G=I/n$, so both inequalities are equalities.
+\end{proof}
+
+\section{Corner simplices of the four-cube and rounding}\label{sec:corners}
+
+From now on $n=4$. A \emph{corner simplex} is a simplex whose vertices are corners of $Q_4$, that is, points of
+$\{\pm1\}^4$. Its augmented matrix has entries $\pm1$.
+
+\begin{lemma}[Corner determinants]\label{lem:corners}
+Among the $\binom{16}{5}=4368$ sets of five distinct corners of $Q_4$, the absolute determinant $\Delta$ takes the
+values $0$, $16$, $32$, $48$ on $1360$, $2672$, $320$ and $16$ sets respectively. The sixteen sets with $\Delta=48$ are
+the vertex sets of the images of $P$ under the sign changes. If one coordinate of one vertex of such a set is replaced
+by its negative, the resulting five points have $\Delta\le32$.
+\end{lemma}
+
+\begin{proof}
+This is a finite computation, done in exact integer arithmetic by the script \texttt{check\_four\_cube\_counts.py}
+listed under Code and data availability. For the last
+statement there are $16\cdot5\cdot4=320$ cases; the script finds
+$\Delta=16$ in $64$ of them and $\Delta=32$ in $256$.
+\end{proof}
+
+For an ordered simplex $X=(x_0,\dots,x_4)$ in $Q_4$ we use \emph{random rounding}: each of the $20$ coordinates
+$x_{ij}$ (vertex $i$, coordinate $j$) is replaced independently by $+1$ with probability $(1+x_{ij})/2$ and by $-1$
+with probability $(1-x_{ij})/2$. The result is a random ordered corner tuple $Z$, and $\E Z_{ij}=x_{ij}$. Because $d$
+is multiaffine and the coordinates are rounded independently,
+\begin{equation}\label{eq:mean}
+\E\, d(Z)=d(X).
+\end{equation}
+The \emph{minority probability} of the coordinate $x_{ij}$ is $b_{ij}=(1-|x_{ij}|)/2=\min\{(1\pm x_{ij})/2\}$, the
+probability that it is rounded to the sign opposite to its own.
+
+\begin{lemma}[Rounding]\label{lem:rounding}
+Let $X=(x_0,\dots,x_4)$ be an ordered simplex in $Q_4$ with $d(X)>46$. Then every coordinate satisfies
+$|x_{ij}|>3/4$; the corner tuple $p$ with $p_{ij}=\operatorname{sign}(x_{ij})$ has $d(p)=48$, so its vertex set is the
+image of $P$ under a sign change; and
+\begin{equation}\label{eq:T}
+T(X):=\sum_{i=0}^4\|x_i-p_i\|_1<1-\frac1{\sqrt2}<\frac13 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: every minority probability is less than $1/8$.} Let $Y$ be any ordered tuple in $Q_4$ with $d(Y)>46$ and
+let $Z$ be its rounding. A rounded tuple with a repeated corner has $d(Z)=0$, so by Lemma~\ref{lem:corners} the values
+of $d(Z)$ lie in $\{0,\pm16,\pm32,\pm48\}$, so every
+value other than $+48$ is at most $32$. From \eqref{eq:mean},
+\[
+48-d(Y)=\E\bigl(48-d(Z)\bigr)\ge16\,\PP\bigl(d(Z)\ne48\bigr),
+\]
+so $\PP(d(Z)\ne48)<2/16=1/8$. Fix one coordinate $(i,j)$ and condition on the other $19$ rounded coordinates. By the
+last statement of Lemma~\ref{lem:corners}, at most one of the two choices of $Z_{ij}$ gives $d(Z)=48$. Hence
+$\PP(d(Z)=48)\le\max\{(1+y_{ij})/2,(1-y_{ij})/2\}$, and the minority probability of $y_{ij}$ is at most
+$\PP(d(Z)\ne48)<1/8$. Equivalently $|y_{ij}|>3/4$.
+
+\emph{Step 2: a path to a corner.} Starting from $X$, move the $20$ coordinates one at a time. When coordinate
+$(i,j)$ is moved, $d$ is an affine function of it, so at least one of the two endpoints $\pm1$ gives a value of $d$ no
+smaller than the current one; move the coordinate linearly to such an endpoint. Along each segment $d$ is monotone and
+does not decrease, so $d>46$ along the whole path, and Step~1 applies at every point of it. In particular a moving
+coordinate never takes a value in $[-3/4,3/4]$, so it cannot change sign, and its endpoint is the sign of $x_{ij}$.
+The path therefore ends at the corner tuple $p$ with $p_{ij}=\operatorname{sign}(x_{ij})$, and $d(p)>46$. By
+Lemma~\ref{lem:corners}, $d(p)=48$ and the vertex set of $p$ is the image of $P$ under a sign change.
+
+\emph{Step 3: the distance to $p$.} At a point $Y$ of the path, write $b_{ij}$ for its minority probabilities and
+$b=\sum_{i,j}b_{ij}$. Since no coordinate has changed sign, $p$ is the coordinatewise majority rounding of $Y$, and an
+outcome $Z$ that differs from $p$ in exactly one coordinate has $d(Z)\le32$ by Lemma~\ref{lem:corners}. So, using
+$\prod_k(1-b_k)\ge1-\sum_kb_k$,
+\[
+\frac18>\PP\bigl(d(Z)\ne48\bigr)\ge\sum_{(i,j)}b_{ij}\prod_{(k,l)\ne(i,j)}(1-b_{kl})
+\ge\sum_{(i,j)}b_{ij}\bigl(1-b+b_{ij}\bigr)\ge b(1-b).
+\]
+The inequality $b(1-b)<1/8$ excludes the interval $[\beta_-,\beta_+]$ with $\beta_\pm=(1\pm1/\sqrt2)/2$. Along the path
+$b$ varies continuously and equals $0$ at the end, so $b<\beta_-$ at every point, in particular at $X$. Finally
+$\|x_i-p_i\|_1=\sum_j(1-|x_{ij}|)=2\sum_jb_{ij}$, so $T(X)=2b<2\beta_-=1-1/\sqrt2$.
+\end{proof}
+
+Step 3 needs the path: the inequality $b(1-b)<1/8$ alone also allows $b>\beta_+$.
+
+\section{The inradius near the optimal simplex}\label{sec:local}
+
+In this section we compute the inradius of $P$ and show that moving the vertices of $P$ by a small total $\ell^1$
+distance $T$ inside the cube increases $1/r$ by at least $T/100$. For the simplex $P$ of \eqref{eq:P} the barycentric coordinates are
+\[
+\lambda_0(y)=\tfrac13-\tfrac16\langle\one,y\rangle,\qquad
+\lambda_i(y)=\tfrac16\langle\one-3e_i,y\rangle+\tfrac16\quad(1\le i\le4).
+\]
+To check this, note that $\langle\one,p_0\rangle=-4$ and $\langle\one,p_k\rangle=2$ for $k\ge1$, so $\lambda_0(p_0)=1$
+and $\lambda_0(p_k)=0$. For $i\ge1$ we have $\langle\one-3e_i,p_0\rangle=-1$, $\langle\one-3e_i,p_i\rangle=5$ and
+$\langle\one-3e_i,p_k\rangle=-1$ for $k\ne i$, $k\ge1$, so $\lambda_i(p_i)=1$ and $\lambda_i$ vanishes at the other
+four vertices. So $a_0=-\one/6$ and $a_i=(\one-3e_i)/6$, with $|a_0|=1/3$ and
+$|a_i|=\sqrt7/6$. By Lemma~\ref{lem:inradius},
+\[
+\frac1{r(P)}=\frac13+4\cdot\frac{\sqrt7}6=\frac{1+2\sqrt7}3,\qquad r(P)=\frac{3}{1+2\sqrt7}=\tau_4 ,
+\]
+with weights $w_0=\tau_4/3$, $w_i=\tau_4\sqrt7/6$ and incentre $\sum_iw_ip_i=\tau_4\frac{\sqrt7-1}{3}\,\one
+=\frac{\sqrt7-1}{1+2\sqrt7}\,\one$. Define the symmetric matrix
+\[
+H=\sum_{i=0}^4\frac{a_ia_i^{\top}}{|a_i|}=\mu I+\nu\,\one\one^{\top},\qquad
+\mu=\frac{3}{2\sqrt7}\approx0.5669,\quad \nu=\frac1{12}-\frac1{3\sqrt7}\approx-0.0427 .
+\]
+Its eigenvalues are $\mu$ (three times) and $\mu+4\nu\approx0.3963$, so $H$ is positive definite with operator
+norm $\|H\|_{\mathrm{op}}=\mu<3/5$, and $\tr H=\sum_i|a_i|=1/\tau_4$. Write $g=\max_i|a_i|=\sqrt7/6<9/20$.
+
+\begin{lemma}[Local estimate]\label{lem:local}
+Let $X=(x_0,\dots,x_4)$ be an ordered simplex in $Q_4$ with $T=\sum_i\|x_i-p_i\|_1<1/3$, where $p_i$ are the vertices
+of $P$ in the order \eqref{eq:P}. Then
+\[
+\frac1{r(X)}\ \ge\ \frac1{\tau_4}+\frac{T}{100}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\delta_i=x_i-p_i$. The affine map $A(y)=\sum_i\lambda_i(y)x_i=y+\sum_i\lambda_i(y)\delta_i$ sends $p_i$ to $x_i$,
+and its linear part is $I+E$ with
+\[
+E=\sum_{i=0}^4\delta_ia_i^{\top}.
+\]
+Its operator and Frobenius norms satisfy $\|E\|_{\mathrm{op}}\le\|E\|_F\le\sum_i|\delta_i|\,|a_i|\le g\sum_i\|\delta_i\|_1=gT<3/20$, so
+$I+E$ is invertible. The barycentric coordinates of $X$ are $\lambda_i\circ A^{-1}$, with gradients
+$(I+E)^{-\top}a_i$. By Lemma~\ref{lem:inradius} and the Cauchy--Schwarz inequality against the unit vectors
+$a_i/|a_i|$,
+\[
+\frac1{r(X)}=\sum_i\bigl|(I+E)^{-\top}a_i\bigr|\ \ge\ \sum_i\frac{\langle(I+E)^{-\top}a_i,a_i\rangle}{|a_i|}
+=\tr\bigl(H(I+E)^{-1}\bigr).
+\]
+Write $(I+E)^{-1}=I-E+E^2(I+E)^{-1}$. For a positive semidefinite $H$ and any $B$, $|\tr(HB)|\le\|H\|_{\mathrm{op}}
+\|B\|_{\mathrm{tr}}$, where $\|B\|_{\mathrm{tr}}$ is the sum of the singular values, and $\|E^2(I+E)^{-1}\|_{\mathrm{tr}}\le\|E\|_F^2\,
+\|(I+E)^{-1}\|_{\mathrm{op}}\le\|E\|_F^2/(1-\|E\|_{\mathrm{op}})$. Hence
+\[
+\frac1{r(X)}\ \ge\ \frac1{\tau_4}-\tr(HE)-\frac{\|H\|_{\mathrm{op}}\,g^2T^2}{1-gT}.
+\]
+The error term is at most $\frac35\bigl(\frac9{20}\bigr)^2\frac{T/3}{1-3/20}\,T=\frac{81}{1700}\,T<\frac T{20}$, using
+$T<1/3$.
+
+For the linear term, $-\tr(HE)=-\sum_i\langle Ha_i,\delta_i\rangle=-\sum_{i,j}(Ha_i)_j\,\delta_{ij}$. Every coordinate of
+$p_i$ is $\pm1$ and $x_i\in Q_4$, so $\delta_{ij}=-p_{ij}|\delta_{ij}|$, and
+\[
+-\tr(HE)=\sum_{i,j}p_{ij}(Ha_i)_j\,|\delta_{ij}|.
+\]
+Now $Ha_0=-\frac{\mu+4\nu}6\one$ and $Ha_i=\frac{\mu+\nu}{6}\one-\frac{\mu}{2}e_i$, so the numbers
+$p_{ij}(Ha_i)_j$ take only the three values
+\[
+\frac{\mu+4\nu}6\approx0.0661,\qquad\frac{\mu+\nu}6\approx0.0874,\qquad\frac{2\mu-\nu}6\approx0.1961,
+\]
+for $i=0$, for $i\ge1$ and $j\ne i$, and for $j=i\ge1$ respectively. All three exceed $3/50$, so
+$-\tr(HE)\ge\frac3{50}T$. Altogether $1/r(X)\ge1/\tau_4+(\frac3{50}-\frac1{20})T=1/\tau_4+T/100$.
+\end{proof}
+
+All the numerical inequalities in this section and in Lemma~\ref{lem:rounding} are checked in exact rational
+arithmetic, with rational brackets for $\sqrt5$ and $\sqrt7$, by the script \texttt{check\_constants\_exact.py}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+We now put the three steps together: volume, rounding, and the local estimate.
+
+Let $X\subset Q_4$ be a simplex with $r(X)\ge\tau_4/1.001$. By Lemma~\ref{lem:volume},
+\[
+\Delta(X)\ \ge\ 4^2\cdot5^{5/2}\Bigl(\frac{\tau_4}{1.001}\Bigr)^4>46.05>46 .
+\]
+Order the vertices so that $d(X)>0$, hence $d(X)>46$. By Lemma~\ref{lem:rounding} the corner tuple $p$ of signs of
+the coordinates has $d(p)=48$, its vertex set is $\sigma(P)$ for a sign change $\sigma$, and $T(X)<1/3$.
+
+Apply $\sigma$ to $X$ (it is its own inverse). Sign changes are isometries that preserve $Q_4$, so they preserve the
+inradius and the quantity $T$, and the tuple $\sigma(p)$ consists of the vertices of $P$ in some order. Reorder the
+vertices of $\sigma(X)$ so that $\sigma(p)$ is in the order \eqref{eq:P}; this changes neither $r$ nor $T$, because
+$T$ only compares each vertex with its matched corner. Lemma~\ref{lem:local} now gives
+\[
+\frac1{r(X)}\ \ge\ \frac1{\tau_4}+\frac{T(X)}{100},
+\]
+which is \eqref{eq:stability}. In particular $r(X)\le\tau_4$, with equality only if $T(X)=0$, that is, only if $X$ is
+the image of $P$ under a sign change. Every simplex with $r(X)<\tau_4/1.001$ satisfies $r(X)<\tau_4$ trivially. So
+$\tau_4$ is the maximum and the sixteen images of $P$ are exactly the maximizers. The incentre was computed in
+Section~\ref{sec:local}. \qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}
+In the unit cube $[0,1]^4$ the largest inradius is $\tau_4/2=3/(2+4\sqrt7)\approx0.2384$, by scaling.
+\end{remark}
+
+\begin{remark}
+By Proposition~\ref{prop:hadamard}, $\tau_n=1/\sqrt n$ for $n=3,7,11,15,\dots$ whenever a Hadamard matrix of order
+$n+1$ exists, in particular for $n=2^k-1$. A Hadamard matrix of order $m>2$ can exist only when $m$ is a multiple of four, so $\tau_n<1/\sqrt n$ for every
+$n>1$ with $n\not\equiv3\pmod4$. The first dimensions in which $\tau_n$ is not known are $n=5$ and $n=6$. In dimension four the optimal
+simplices are the corner simplices of largest volume; in the plane they are not corner simplices. We do not know which
+of the two patterns holds for $n=5$ and $n=6$.
+\end{remark}
+
+\begin{remark}[Numerical check]
+Independently of the proof, we maximized $r(X)$ over $5$-tuples in $Q_4$ by projected gradient ascent on the formula of
+Lemma~\ref{lem:inradius}, from $3000$ random starting tuples. The best value found agrees with $\tau_4$ to within
+$10^{-16}$, $2962$ of the $3000$ runs ended within $10^{-6}$ of $\tau_4$, and none exceeded $\tau_4+10^{-9}$. A second run
+with a smaller step ($40$ starts, up to $20{,}000$ iterations) had $38$ runs within $10^{-6}$ of $\tau_4$, and its best
+run ended, to six digits, at the vertex set of $P$. The same method in $Q_3$ ($500$ starts) returned $1/\sqrt3$, as it
+should.
+\end{remark}
+
+\section*{Code and data availability}
+The source of this paper and three Python scripts, with their outputs, are available at
+\begin{center}
+\url{https://github.com/yspennstate/largest-inradius-simplex-four-cube/tree/v1.0}.
+\end{center}
+\begin{itemize}
+\item \texttt{check\_four\_cube\_counts.py} enumerates the $4368$ five-subsets of $\{\pm1\}^4$, computes their
+determinants by fraction-free Gaussian elimination, and checks the counts, the sixteen maximizers and the
+single-coordinate changes of Lemma~\ref{lem:corners} (standard library only).
+\item \texttt{check\_constants\_exact.py} checks the barycentric gradients of $P$, the formula for $H$ and every
+numerical inequality of Sections~\ref{sec:corners}--\ref{sec:proof} in exact rational arithmetic (standard library
+only).
+\item \texttt{check\_cube\_inradius\_multistart.py} is the numerical search of the last remark (NumPy).
+\end{itemize}
+For Math Brain and the Brain framework see \cite{MathBrainRepo,BrainFramework}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI) proposed Theorem~\ref{thm:main} and its proof. Claude Opus~5.5 (Anthropic), working in Claude Code, checked the proofs, recomputed the corner determinants
+with its own code, checked the constants in exact arithmetic, ran the numerical search and wrote the paper. The author
+directed the work and is responsible for its content and dissemination. The results rest on the work of Abi-Khuzam and Barbara \cite{AbiKhuzamBarbara} on the plane,
+Hudelson, Klee and Larman \cite{HKL} on simplices of largest volume in cubes, and Nevskii
+\cite{NevskiiHomothety,NevskiiBall} on simplices and balls.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\noindent\begin{tabular}{@{}p{0.2\textwidth}p{0.58\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where defined\\
+\midrule
+$Q_n$ & the cube $[-1,1]^n$ & Section~\ref{sec:intro}\\
+$X$, $x_0,\dots,x_n$ & a simplex and its vertices & Section~\ref{sec:intro}\\
+$r(X)$ & the inradius of $X$ & Section~\ref{sec:intro}\\
+$\tau_n$ & the largest inradius of a simplex in $Q_n$; $\tau_4=3/(1+2\sqrt7)$ & Section~\ref{sec:intro}\\
+Hadamard matrix & an $m\times m$ matrix $W$ with entries $\pm1$ and $WW^{\top}=mI$ & Section~\ref{sec:intro}\\
+$\one$, $e_j$ & the all-ones vector and the standard basis vectors of $\R^4$ & before \eqref{eq:P}\\
+$p_0,\dots,p_4$, $P$ & the vertices of the optimal simplex and the simplex itself & \eqref{eq:P}\\
+$\sigma$ & a sign change of the coordinates & Section~\ref{sec:intro}\\
+$\|y\|_1$, $|y|$ & the $\ell^1$ norm and the Euclidean norm & Sections~\ref{sec:intro}, \ref{sec:prelim}\\
+$\lambda_i$, $a_i$, $c_i$ & barycentric coordinates, their gradients and constant terms & Section~\ref{sec:prelim}\\
+$\rho$ & the radius of a ball in the proof of Lemma~\ref{lem:inradius} & Lemma~\ref{lem:inradius}\\
+$u_i$, $w_i$ & $a_i/|a_i|$ and the incentre weights $r|a_i|$ & Lemma~\ref{lem:inradius}\\
+$\tr$ & the trace of a square matrix & Section~\ref{sec:prelim}\\
+$V$, $d(X)$, $\Delta(X)$ & augmented matrix, signed determinant and $n!\,\mathrm{vol}_n(X)$ & Section~\ref{sec:prelim}\\
+$M$, $U$, $G$ & matrices in the proof of the volume bound & Lemma~\ref{lem:volume}\\
+$Z$ & the random rounding of an ordered simplex & Section~\ref{sec:corners}\\
+$\PP$, $\E$ & probability and expectation for the random rounding & Section~\ref{sec:corners}\\
+$Y$ & an ordered tuple of points of $Q_4$; a point of the rounding path & Lemma~\ref{lem:rounding}\\
+$b_{ij}$, $b$ & minority probabilities and their sum & Section~\ref{sec:corners}\\
+$\beta_\pm$ & the roots $(1\pm1/\sqrt2)/2$ of $b(1-b)=1/8$ & Lemma~\ref{lem:rounding}\\
+$T(X)$ & $\sum_i\|x_i-p_i\|_1$, the $\ell^1$ distance to the matched corners & \eqref{eq:T}\\
+$H$, $\mu$, $\nu$ & $\sum_ia_ia_i^{\top}/|a_i|$ for $P$, and its two coefficients & Section~\ref{sec:local}\\
+$g$ & $\max_i|a_i|=\sqrt7/6$ for $P$ & Section~\ref{sec:local}\\
+$\delta_i$, $A$, $E$ & $x_i-p_i$, the affine map $p_i\mapsto x_i$ and its linear part minus $I$ & Lemma~\ref{lem:local}\\
+$\|\cdot\|_{\mathrm{op}}$, $\|\cdot\|_F$, $\|\cdot\|_{\mathrm{tr}}$ & operator, Frobenius and trace norms of a matrix &
+Lemma~\ref{lem:local}\\
+$\alpha(C;S)$, $B_n$ & Nevskii's homothety index; the unit ball & Section~\ref{sec:intro}\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{9}
+
+\bibitem{AbiKhuzamBarbara}
+F.~F.~Abi-Khuzam and R.~Barbara, A sharp inequality and the inradius conjecture, \emph{Math. Inequal. Appl.}
+\textbf{4} (2001), 323--326, \url{https://files.ele-math.com/articles/mia-04-30.pdf}.
+
+\bibitem{Hadamard}
+J.~Hadamard, R\'esolution d'une question relative aux d\'eterminants, \emph{Bull. Sci. Math. (2)} \textbf{17} (1893),
+240--246.
+
+\bibitem{HKL}
+M.~Hudelson, V.~Klee and D.~Larman, Largest $j$-simplices in $d$-cubes: some relatives of the Hadamard maximum
+determinant problem, \emph{Linear Algebra Appl.} \textbf{241--243} (1996), 519--598,
+\url{https://doi.org/10.1016/0024-3795(95)00541-2}.
+
+\bibitem{NevskiiHomothety}
+M.~V.~Nevskii, On the minimal positive homothetic image of a simplex containing a convex body, \emph{Math. Notes}
+\textbf{93} (2013), 470--478, \url{https://doi.org/10.1134/S0001434613030140}.
+
+\bibitem{NevskiiBall}
+M.~Nevskii, On some problems related to a simplex and a ball, 2019,
+\href{https://arxiv.org/abs/1905.01937}{arXiv:1905.01937}.
+
+\bibitem{NevskiiSurvey}
+M.~Nevskii, Geometric estimates in linear interpolation on a cube and a ball, 2024,
+\href{https://arxiv.org/abs/2402.11611}{arXiv:2402.11611}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
