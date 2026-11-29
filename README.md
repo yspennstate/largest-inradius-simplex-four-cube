@@ -30,5 +30,6 @@ equality exactly when a Hadamard matrix of order n+1 exists.
     python3 check_cube_inradius_multistart.py 3 500 2 0.5 > multistart_n3_cap05.txt
 
 The arguments of the search are the dimension, the number of starts, the seed, the largest step and the number of
-iterations (default 3000). The first two scripts use only the Python standard library and finish in seconds; the
-searches take minutes and reproduce the output files exactly with the same arguments. `SHA256SUMS` lists the hashes of the files.
+iterations (default 3000). The first two scripts use only the Python standard library and finish in seconds. The
+searches need NumPy and take longer; rerun with the arguments above, they reproduced `multistart_n4_cap001.txt` and
+`multistart_n3_cap05.txt` exactly. `SHA256SUMS` lists the hashes of the files.
