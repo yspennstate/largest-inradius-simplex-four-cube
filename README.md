@@ -1,5 +1,7 @@
 # The largest inradius of a simplex in the four-dimensional cube
 
+Zenodo: [doi:10.5281/zenodo.24708123](https://doi.org/10.5281/zenodo.24708123) (all versions).
+
 Yitzchak Shmalo, 29 November 2026.
 
 The paper determines the largest radius of a Euclidean ball contained in a four-dimensional simplex that lies in the cube
