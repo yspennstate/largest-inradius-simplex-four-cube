@@ -13,7 +13,7 @@ equality exactly when a Hadamard matrix of order n+1 exists.
 
 ## Contents
 
-- `paper/main.tex`, `paper/main.pdf`: the paper.
+- `paper/main.tex`, [`paper/main.pdf`](paper/main.pdf) ([Zenodo version](https://doi.org/10.5281/zenodo.24708124)): the paper.
 - `check_four_cube_counts.py`: enumerates the 4368 five-point subsets of {-1,1}^4, computes their determinants in exact
   integer arithmetic, and checks the counts of Lemma 3.1, the sixteen maximizers and the single-coordinate changes.
   Output: `four_cube_counts.txt`.
